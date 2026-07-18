@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Phone API Scanner</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+background:#050505;
+color:white;
+font-family:Arial;
+text-align:center;
+}
+
+
+.box{
+
+width:90%;
+max-width:500px;
+margin:40px auto;
+background:#111;
+padding:25px;
+border-radius:20px;
+box-shadow:0 0 30px cyan;
+
+}
+
+
+h1{
+
+color:#00ffff;
+text-shadow:0 0 15px cyan;
+
+}
+
+
+input{
+
+width:90%;
+padding:15px;
+margin:10px;
+border-radius:10px;
+border:0;
+font-size:16px;
+
+}
+
+
+button{
+
+padding:15px 35px;
+background:#00ffff;
+border:0;
+border-radius:10px;
+font-size:18px;
+cursor:pointer;
+
+}
+
+
+button:hover{
+
+background:white;
+
+}
+
+
+.result{
+
+margin-top:20px;
+background:#222;
+padding:20px;
+border-radius:15px;
+line-height:2;
+text-align:right;
+
+}
+
+
+small{
+
+color:#aaa;
+
+}
+
+
+
+/* زر الواتساب */
+
+.whatsapp{
+
+position:fixed;
+bottom:20px;
+left:20px;
+width:60px;
+height:60px;
+background:#25D366;
+color:white;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+text-decoration:none;
+box-shadow:0 0 20px #25D366;
+animation:spin 3s linear infinite;
+
+}
+
+
+@keyframes spin{
+
+from{
+transform:rotate(0deg);
+}
+
+to{
+transform:rotate(360deg);
+}
+
+}
+
+
+
+footer{
+
+margin-top:30px;
+color:#aaa;
+font-size:13px;
+line-height:2;
+
+}
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<div class="box">
+
+
+<h1>📱 Phone API Scanner</h1>
+
+
+<input id="api" placeholder="ضع API Key هنا">
+
+
+<input id="phone" placeholder="+201000000000">
+
+
+
+<button onclick="scan()">
+
+🔍 فحص الرقم
+
+</button>
+
+
+
+<div class="result" id="result">
+
+لا توجد نتائج
+
+</div>
+
+
+<small>
+لا يتم حفظ المفتاح بعد إغلاق الصفحة
+</small>
+
+
+
+<footer>
+
+الحقوق محفوظة لـ2026 ©<br>
+
+تم التطوير بواسطة: محمد عادل (حمو الإلكتروني)
+
+</footer>
+
+
+</div>
+
+
+
+<!-- زر واتساب -->
+
+<a class="whatsapp" 
+href="https://wa.me/+201033703013" 
+target="_blank">
+
+⚙️
+
+</a>
+
+
+
+
+<script>
+
+
+async function scan(){
+
+
+let key=document.getElementById("api").value.trim();
+
+let phone=document.getElementById("phone").value.trim();
+
+
+
+if(key=="" || phone==""){
+
+alert("اكتب API Key والرقم");
+
+return;
+
+}
+
+
+
+let result=document.getElementById("result");
+
+
+result.innerHTML="⏳ جاري الفحص...";
+
+
+
+let url =
+`https://phonevalidation.abstractapi.com/v1/?api_key=${key}&phone=${phone}`;
+
+
+
+try{
+
+
+let response = await fetch(url);
+
+
+let data = await response.json();
+
+
+
+result.innerHTML=`
+
+<h3>📊 النتيجة</h3>
+
+
+📞 الرقم:
+
+${data.phone || phone}
+
+<br><br>
+
+
+🌍 الدولة:
+
+${data.country?.name || "غير معروف"}
+
+<br><br>
+
+
+🔢 كود الدولة:
+
+${data.country?.code || "غير معروف"}
+
+<br><br>
+
+
+📡 الشركة:
+
+${data.carrier || "غير متوفر"}
+
+<br><br>
+
+
+📱 النوع:
+
+${data.type || "غير معروف"}
+
+<br><br>
+
+
+✅ صالح:
+
+${data.valid ? "نعم ✔️" : "لا ❌"}
+
+<br><br>
+
+
+🕒 وقت الفحص:
+
+${new Date().toLocaleString("ar-EG")}
+
+
+<br><br>
+
+
+⚠️ بيانات عامة فقط
+
+`;
+
+
+
+}
+
+
+catch(error){
+
+
+result.innerHTML=
+"❌ حدث خطأ في الاتصال أو المفتاح غير صحيح";
+
+
+}
+
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
